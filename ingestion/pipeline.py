@@ -17,6 +17,7 @@ from fastapi import HTTPException
 from qdrant_client import QdrantClient
 from qdrant_client.models import (
     Distance,
+    PayloadSchemaType,
     PointIdsList,
     PointStruct,
     SparseIndexParams,
@@ -68,6 +69,16 @@ def ensure_collection() -> None:
             sparse_vectors_config={
                 "sparse": SparseVectorParams(index=SparseIndexParams(on_disk=False))
             },
+        )
+        qdrant_client.create_payload_index(
+            collection_name=collection_name,
+            field_name="access_tags",
+            field_schema=PayloadSchemaType.KEYWORD,
+        )
+        qdrant_client.create_payload_index(
+            collection_name=collection_name,
+            field_name="doc_hash",
+            field_schema=PayloadSchemaType.KEYWORD,
         )
 
 
